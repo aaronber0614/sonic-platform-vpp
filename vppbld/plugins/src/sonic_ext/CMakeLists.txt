@@ -49,6 +49,8 @@ add_vpp_plugin(sonic_ext
   subnet_decap.c
   subnet_decap_api.c
   subnet_decap_node.c
+  l2_protection.c
+  l2_protection_api.c
   trim_admission_node.c
   trim_api.c
   trim_cli.c
@@ -59,6 +61,7 @@ add_vpp_plugin(sonic_ext
   sonic_ext_trim.api
   sonic_ext_tunnel.api
   sonic_ext_subnet_decap.api
+  sonic_ext_l2_protection.api
 
   LINK_LIBRARIES
   lcp
