@@ -85,7 +85,13 @@ VPP_DEFAULT_RX_MODE=${VPP_DEFAULT_RX_MODE:-adaptive}
 sed -i -e "s/default-rx-mode VPP_DEFAULT_RX_MODE/default-rx-mode $VPP_DEFAULT_RX_MODE/" $TMP_FILE
 
 IDX=0
+# VPP sees a DPDK port go down only when it polls the link state, every 3 s by
+# default. Poll more often so a carrier loss is detected in about 100 ms.
+VPP_LINK_POLL_INTERVAL=${VPP_LINK_POLL_INTERVAL:-0.1}
+[[ "$VPP_LINK_POLL_INTERVAL" =~ ^([0-9]+\.?[0-9]*|\.[0-9]+)$ ]] || \
+    error "VPP_LINK_POLL_INTERVAL must be a number of seconds, got '$VPP_LINK_POLL_INTERVAL'"
 upd_startup "dpdk {"
+upd_startup "	link-state-poll-interval ${VPP_LINK_POLL_INTERVAL}"
 for port in ${portlist[@]};
 do
     if eval ip link show type veth dev $port >& /dev/null; then
