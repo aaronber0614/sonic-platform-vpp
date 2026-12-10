@@ -86,7 +86,13 @@ fi
 
 IDX=0
 VPP_DPDK_NUM_TX_DESC=${VPP_DPDK_NUM_TX_DESC:=4096}
+# VPP sees a DPDK port go down only when it polls the link state, every 3 s by
+# default. Poll more often so a carrier loss is detected in about 100 ms.
+VPP_LINK_POLL_INTERVAL=${VPP_LINK_POLL_INTERVAL:-0.1}
+[[ "$VPP_LINK_POLL_INTERVAL" =~ ^([0-9]+\.?[0-9]*|\.[0-9]+)$ ]] || \
+    error "VPP_LINK_POLL_INTERVAL must be a number of seconds, got '$VPP_LINK_POLL_INTERVAL'"
 upd_startup """dpdk {
+	link-state-poll-interval ${VPP_LINK_POLL_INTERVAL}
 	dev default {
 	    num-tx-desc ${VPP_DPDK_NUM_TX_DESC}
 	}
