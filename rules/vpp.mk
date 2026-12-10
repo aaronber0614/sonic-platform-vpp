@@ -12,7 +12,9 @@ VPP_VERSION_BASE = 2606
 # downstream sonic-buildimage builds will silently pull stale debs that
 # pre-date the new patch series/plugin changes and end up with VPP/SAI CRC
 # drift.
-VPP_VERSION = $(VPP_VERSION_BASE)-0.32
+# evpn-mh-sim: a key of its own, so a build never fetches upstream debs that
+# lack this branch's plugin and always builds VPP from source.
+VPP_VERSION = $(VPP_VERSION_BASE)-0.32.evpnmhsim2
 VPP_VERSION_SONIC = $(VPP_VERSION)+b1sonic1
 VPP_SRC_PATH = platform/vpp/vppbld
 
